@@ -131,21 +131,6 @@
             transform: scale(0.96);
         }
 
-        /* Standalone upload icon buttons */
-        .media-icon-btn {
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-        }
-
-        .media-icon-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(244, 114, 182, 0.28);
-            border-color: rgba(244, 114, 182, 0.65);
-        }
-
-        .media-icon-btn:active {
-            transform: scale(0.97);
-        }
-
         /* Glowing 'Z' emblem held by Batman */
         @keyframes zGlow {
             0%, 100% {
@@ -170,27 +155,6 @@
         .reveal-section.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        /* Styled range inputs for audio progress & volume */
-        input[type="range"].range-pink {
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(244, 114, 182, 0.25);
-            height: 6px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        input[type="range"].range-pink::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #f472b6;
-            box-shadow: 0 0 8px rgba(244, 114, 182, 0.9);
-            cursor: pointer;
         }
     </style>
 </head>
@@ -312,182 +276,29 @@
                 <span>دوسي هنا زهراء</span>
                 <span>💗</span>
             </button>
-            <p class="text-xs text-pink-200/70 mt-3">اضغطي هنا لفتح المفاجأة وتشغيل الأغنية ✨</p>
+            <p class="text-xs text-pink-200/70 mt-3">اضغطي هنا لفتح المفاجأة وتشغيل الفيديو ✨</p>
         </div>
 
-        <!-- Hidden Surprise Section: Audio & Video Pickers/Players -->
+        <!-- Hidden Surprise Section: Hardcoded Repository Video Player -->
         <section id="surpriseSection" class="hidden w-full reveal-section space-y-6 mb-12">
-
-            <!-- Hidden Native File Pickers -->
-            <input
-                type="file"
-                id="audioFileInput"
-                accept=".mp3,.m4a,.wav,.ogg,audio/*"
-                class="hidden"
-                onchange="handleAudioSelected(event)"
-            />
-            <input
-                type="file"
-                id="videoFileInput"
-                accept=".mp4,.mov,.webm,video/*"
-                class="hidden"
-                onchange="handleVideoSelected(event)"
-            />
-
-            <!-- Standalone Upload Icon Buttons (Each hides once a file is chosen) -->
-            <div id="mediaPickersRow" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Audio Upload Icon Button -->
-                <button
-                    id="addAudioIconBtn"
-                    type="button"
-                    onclick="openAudioPicker()"
-                    class="media-icon-btn glass-card cursor-pointer rounded-3xl p-5 flex items-center gap-4 text-right border border-pink-400/35"
-                >
-                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shadow-lg">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
-                        </svg>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="font-bold text-base sm:text-lg text-pink-100">إضافة أغنية</div>
-                        <div class="text-xs text-pink-300/85 truncate mt-0.5 font-eng" dir="ltr">
-                            Until I Found You
-                        </div>
-                    </div>
-                </button>
-
-                <!-- Video Upload Icon Button -->
-                <button
-                    id="addVideoIconBtn"
-                    type="button"
-                    onclick="openVideoPicker()"
-                    class="media-icon-btn glass-card cursor-pointer rounded-3xl p-5 flex items-center gap-4 text-right border border-pink-400/35"
-                >
-                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
-                        </svg>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="font-bold text-base sm:text-lg text-pink-100">إضافة فيديو</div>
-                        <div class="text-xs text-pink-300/85 truncate mt-0.5 font-eng" dir="ltr">
-                            memory_video.mp4
-                        </div>
-                    </div>
-                </button>
-            </div>
-
-            <!-- Audio Player Card (Defaults to until_i_found_you.mp3 if placed alongside file) -->
-            <div id="audioPlayerCard" class="glass-card rounded-3xl p-5 border border-pink-400/35">
-                <audio id="birthdayAudio" preload="auto" loop>
-                    <source src="until_i_found_you.mp3" type="audio/mpeg" />
-                    <source src="until_i_found_you.m4a" type="audio/mp4" />
-                    <source src="until_i_found_you.ogg" type="audio/ogg" />
-                </audio>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div
-                            id="discIcon"
-                            class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-tr from-pink-500 to-purple-700 flex items-center justify-center text-white text-lg shadow-md animate-spin"
-                            style="animation-duration: 5s; animation-play-state: paused;"
-                        >
-                            🎵
-                        </div>
-                        <div class="min-w-0 text-right">
-                            <p id="audioTrackLabel" dir="ltr" class="font-eng font-bold text-white text-sm sm:text-base truncate">
-                                Until I Found You 💗
-                            </p>
-                            <p id="audioHintLabel" class="text-xs text-pink-200/75">
-                                جاهز للتشغيل التلقائي
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button
-                            id="toggleAudioBtn"
-                            type="button"
-                            onclick="toggleAudioPlayback()"
-                            class="cursor-pointer text-xs sm:text-sm bg-pink-500/25 hover:bg-pink-500/40 text-pink-100 px-4 py-2 rounded-xl border border-pink-300/35 transition font-semibold"
-                        >
-                            ▶ تشغيل
-                        </button>
-                        <button
-                            id="changeAudioBtn"
-                            type="button"
-                            onclick="openAudioPicker()"
-                            title="تغيير ملف الأغنية"
-                            class="hidden cursor-pointer text-xs bg-white/5 hover:bg-white/15 text-pink-200/80 px-2.5 py-2 rounded-xl border border-pink-300/20 transition"
-                        >
-                            تغيير
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Timeline Progress & Volume -->
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3" dir="ltr">
-                        <span id="currentTimeLabel" class="text-[11px] font-eng text-pink-200/80 w-9 text-right">0:00</span>
-                        <input
-                            id="audioProgress"
-                            type="range"
-                            min="0"
-                            max="100"
-                            step="0.1"
-                            value="0"
-                            class="range-pink flex-1"
-                            oninput="seekAudio(this.value)"
-                            aria-label="Audio progress"
-                        />
-                        <span id="durationLabel" class="text-[11px] font-eng text-pink-200/80 w-9">0:00</span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 pt-1" dir="ltr">
-                        <span class="text-xs font-eng text-pink-200/80">🔊 Volume</span>
-                        <input
-                            id="audioVolume"
-                            type="range"
-                            min="0"
-                            max="1"
-                            step="0.05"
-                            value="0.9"
-                            class="range-pink w-36 sm:w-44"
-                            oninput="setAudioVolume(this.value)"
-                            aria-label="Audio volume"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <!-- Video Player Card (Hidden initially until video is selected or available as memory_video.mp4) -->
-            <div id="videoPlayerCard" class="hidden glass-card rounded-3xl p-5 border border-pink-400/35">
+            <div id="videoPlayerCard" class="glass-card rounded-3xl p-5 border border-pink-400/35">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <h2 class="text-base sm:text-lg font-bold text-pink-200 flex items-center gap-2">
                         <span>🎬</span>
                         <span>الفيديو</span>
                     </h2>
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span id="videoFileNameBadge" dir="ltr" class="font-eng text-xs text-pink-300/80 truncate max-w-[180px]">
-                            memory_video.mp4
-                        </span>
-                        <button
-                            id="changeVideoBtn"
-                            type="button"
-                            onclick="openVideoPicker()"
-                            class="cursor-pointer text-xs bg-white/5 hover:bg-white/15 text-pink-200/80 px-2.5 py-1 rounded-lg border border-pink-300/20 transition"
-                        >
-                            تغيير
-                        </button>
-                    </div>
+                    <span id="videoFileNameBadge" dir="ltr" class="font-eng text-xs text-pink-300/80 truncate max-w-[180px]">
+                        memory_video.mp4
+                    </span>
                 </div>
 
                 <div class="w-full rounded-2xl overflow-hidden bg-black/65 border border-pink-300/20">
                     <video
                         id="memoryVideoPlayer"
+                        src="memory_video.mp4"
                         controls
                         playsinline
-                        preload="metadata"
+                        preload="auto"
                         class="w-full max-h-[430px] object-contain bg-black"
                     ></video>
                 </div>
@@ -563,28 +374,6 @@
     </main>
 
     <script>
-        let currentAudioObjectUrl = null;
-        let currentVideoObjectUrl = null;
-
-        /**
-         * Sync the pickers row visibility so if both icons are hidden, no empty gap remains
-         */
-        function syncPickersRowVisibility() {
-            const row = document.getElementById('mediaPickersRow');
-            const audioBtn = document.getElementById('addAudioIconBtn');
-            const videoBtn = document.getElementById('addVideoIconBtn');
-            if (!row || !audioBtn || !videoBtn) return;
-
-            const audioHidden = audioBtn.classList.contains('hidden');
-            const videoHidden = videoBtn.classList.contains('hidden');
-
-            if (audioHidden && videoHidden) {
-                row.classList.add('hidden');
-            } else {
-                row.classList.remove('hidden');
-            }
-        }
-
         /**
          * Create floating ambient particles (hearts, bows, bats, sparkles)
          */
@@ -640,213 +429,11 @@
         }
 
         /**
-         * Format seconds into M:SS
-         */
-        function formatTime(seconds) {
-            if (!isFinite(seconds) || seconds < 0) return '0:00';
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-        }
-
-        /**
-         * Open audio file picker
-         */
-        function openAudioPicker() {
-            const input = document.getElementById('audioFileInput');
-            if (!input) return;
-            input.value = '';
-            input.click();
-        }
-
-        /**
-         * Open video file picker
-         */
-        function openVideoPicker() {
-            const input = document.getElementById('videoFileInput');
-            if (!input) return;
-            input.value = '';
-            input.click();
-        }
-
-        /**
-         * Handle audio file selection: hide add-audio icon, show clean player, and play
-         */
-        function handleAudioSelected(event) {
-            const file = event.target && event.target.files && event.target.files[0];
-            const audio = document.getElementById('birthdayAudio');
-            const addAudioBtn = document.getElementById('addAudioIconBtn');
-            const changeAudioBtn = document.getElementById('changeAudioBtn');
-            const trackLabel = document.getElementById('audioTrackLabel');
-            const hintLabel = document.getElementById('audioHintLabel');
-
-            if (!file || !audio) return;
-
-            if (currentAudioObjectUrl) {
-                URL.revokeObjectURL(currentAudioObjectUrl);
-                currentAudioObjectUrl = null;
-            }
-
-            currentAudioObjectUrl = URL.createObjectURL(file);
-            audio.src = currentAudioObjectUrl;
-            audio.load();
-
-            if (trackLabel) trackLabel.textContent = file.name;
-            if (hintLabel) hintLabel.textContent = 'يعمل الآن 🎶';
-
-            // Hide add-audio icon button and reveal subtle change option
-            if (addAudioBtn) addAudioBtn.classList.add('hidden');
-            if (changeAudioBtn) changeAudioBtn.classList.remove('hidden');
-            syncPickersRowVisibility();
-
-            audio.play().catch(() => {
-                if (hintLabel) hintLabel.textContent = 'اضغطي زر التشغيل لبدء الأغنية';
-            });
-        }
-
-        /**
-         * Handle video file selection: hide add-video icon, reveal clean video player, and play
-         */
-        function handleVideoSelected(event) {
-            const file = event.target && event.target.files && event.target.files[0];
-            const video = document.getElementById('memoryVideoPlayer');
-            const videoCard = document.getElementById('videoPlayerCard');
-            const addVideoBtn = document.getElementById('addVideoIconBtn');
-            const audio = document.getElementById('birthdayAudio');
-            const badge = document.getElementById('videoFileNameBadge');
-
-            if (!file || !video) return;
-
-            if (currentVideoObjectUrl) {
-                URL.revokeObjectURL(currentVideoObjectUrl);
-                currentVideoObjectUrl = null;
-            }
-
-            currentVideoObjectUrl = URL.createObjectURL(file);
-            video.src = currentVideoObjectUrl;
-            video.load();
-
-            if (badge) badge.textContent = file.name;
-            if (videoCard) videoCard.classList.remove('hidden');
-
-            // Hide add-video icon button once chosen
-            if (addVideoBtn) addVideoBtn.classList.add('hidden');
-            syncPickersRowVisibility();
-
-            if (audio && !audio.paused) {
-                audio.pause();
-            }
-
-            video.play().catch(() => {});
-        }
-
-        /**
-         * Toggle audio play/pause
-         */
-        function toggleAudioPlayback() {
-            const audio = document.getElementById('birthdayAudio');
-            if (!audio) return;
-
-            if (audio.paused) {
-                audio.play().catch(() => {});
-            } else {
-                audio.pause();
-            }
-        }
-
-        /**
-         * Seek audio timeline
-         */
-        function seekAudio(percent) {
-            const audio = document.getElementById('birthdayAudio');
-            if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
-            audio.currentTime = (Number(percent) / 100) * audio.duration;
-        }
-
-        /**
-         * Adjust audio volume
-         */
-        function setAudioVolume(val) {
-            const audio = document.getElementById('birthdayAudio');
-            if (!audio) return;
-            audio.volume = Number(val);
-        }
-
-        /**
-         * Initialize audio player event listeners
-         */
-        function initAudioPlayer() {
-            const audio = document.getElementById('birthdayAudio');
-            const progress = document.getElementById('audioProgress');
-            const currentLabel = document.getElementById('currentTimeLabel');
-            const durationLabel = document.getElementById('durationLabel');
-            const toggleBtn = document.getElementById('toggleAudioBtn');
-            const discIcon = document.getElementById('discIcon');
-            const hintLabel = document.getElementById('audioHintLabel');
-
-            if (!audio) return;
-
-            audio.volume = 0.9;
-
-            audio.addEventListener('loadedmetadata', () => {
-                if (durationLabel) durationLabel.textContent = formatTime(audio.duration);
-            });
-
-            audio.addEventListener('timeupdate', () => {
-                if (audio.duration > 0) {
-                    if (progress) progress.value = String((audio.currentTime / audio.duration) * 100);
-                    if (currentLabel) currentLabel.textContent = formatTime(audio.currentTime);
-                    if (durationLabel) durationLabel.textContent = formatTime(audio.duration);
-                }
-            });
-
-            audio.addEventListener('play', () => {
-                if (toggleBtn) toggleBtn.textContent = '⏸ إيقاف مؤقت';
-                if (discIcon) discIcon.style.animationPlayState = 'running';
-                if (hintLabel) hintLabel.textContent = 'يشتغل الآن 🎶';
-            });
-
-            audio.addEventListener('pause', () => {
-                if (toggleBtn) toggleBtn.textContent = '▶ تشغيل';
-                if (discIcon) discIcon.style.animationPlayState = 'paused';
-                if (hintLabel) hintLabel.textContent = 'متوقف مؤقتاً';
-            });
-        }
-
-        /**
-         * Probe optional default memory_video.mp4 if placed alongside the HTML file
-         */
-        function checkDefaultVideoFile() {
-            const video = document.getElementById('memoryVideoPlayer');
-            const videoCard = document.getElementById('videoPlayerCard');
-            const addVideoBtn = document.getElementById('addVideoIconBtn');
-            const badge = document.getElementById('videoFileNameBadge');
-
-            if (!video) return;
-
-            fetch('memory_video.mp4', { method: 'HEAD' })
-                .then((res) => {
-                    if (res.ok) {
-                        video.src = 'memory_video.mp4';
-                        video.load();
-                        if (badge) badge.textContent = 'memory_video.mp4';
-                        if (videoCard) videoCard.classList.remove('hidden');
-                        if (addVideoBtn) addVideoBtn.classList.add('hidden');
-                        syncPickersRowVisibility();
-                    }
-                })
-                .catch(() => {
-                    // Keep add-video icon available when no default file is present
-                });
-        }
-
-        /**
-         * Reveal surprise section, launch burst particles, and start audio playback
+         * Reveal surprise section, launch burst particles, and start video playback
          */
         function triggerSurprise() {
             const section = document.getElementById('surpriseSection');
-            const audio = document.getElementById('birthdayAudio');
-            const hintLabel = document.getElementById('audioHintLabel');
+            const video = document.getElementById('memoryVideoPlayer');
 
             if (section) {
                 section.classList.remove('hidden');
@@ -857,12 +444,8 @@
 
             launchCelebrationBurst();
 
-            if (audio) {
-                audio.play().catch(() => {
-                    if (hintLabel) {
-                        hintLabel.textContent = 'اضغطي زر التشغيل أو اختاري ملف الأغنية';
-                    }
-                });
+            if (video) {
+                video.play().catch(() => {});
             }
 
             if (section) {
@@ -872,15 +455,8 @@
             }
         }
 
-        window.addEventListener('beforeunload', () => {
-            if (currentAudioObjectUrl) URL.revokeObjectURL(currentAudioObjectUrl);
-            if (currentVideoObjectUrl) URL.revokeObjectURL(currentVideoObjectUrl);
-        });
-
         window.onload = function () {
             createFloatingParticles();
-            initAudioPlayer();
-            checkDefaultVideoFile();
         };
     </script>
 </body>
