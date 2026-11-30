@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday My Sweetie Zahra 🎀🦇</title>
+
+    <!-- Tailwind CSS for responsive layout & utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & Tajawal for RTL Arabic + Pacifico & Quicksand for English accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Pacifico&family=Quicksand:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* Custom theme variables for pastel pink + dark Batman aesthetic */
+        :root {
+            --pink-glow: rgba(244, 114, 182, 0.55);
+            --gold-glow: rgba(250, 204, 21, 0.45);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #2e142c 0%, #15111e 48%, #0b0910 100%);
+            color: #fdf2f8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-eng {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Ambient floating hearts, bows, and bats */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle bobbing animations for header duo */
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(1.5deg);
+            }
+        }
+
+        @keyframes gentleFloatReverse {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(-1.5deg);
+            }
+        }
+
+        .float-kitty {
+            animation: gentleFloat 3.6s ease-in-out infinite;
+        }
+
+        .float-batman {
+            animation: gentleFloatReverse 3.8s ease-in-out infinite;
+        }
+
+        /* Glassmorphism card container */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(42, 23, 44, 0.75), rgba(20, 16, 30, 0.86));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(249, 168, 212, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(244, 114, 182, 0.08);
+        }
+
+        /* Prominent pulse button for surprise trigger */
+        @keyframes pulseButton {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(244, 114, 182, 0.6), 0 0 35px rgba(236, 72, 153, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(244, 114, 182, 0.9), 0 0 50px rgba(236, 72, 153, 0.5);
+                transform: scale(1.03);
+            }
+        }
+
+        .magic-btn {
+            background: linear-gradient(135deg, #f472b6 0%, #db2777 55%, #9d174d 100%);
+            animation: pulseButton 2.5s infinite ease-in-out;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .magic-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Standalone upload icon buttons */
+        .media-icon-btn {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .media-icon-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(244, 114, 182, 0.28);
+            border-color: rgba(244, 114, 182, 0.65);
+        }
+
+        .media-icon-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Glowing 'Z' emblem held by Batman */
+        @keyframes zGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 16px rgba(244, 114, 182, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 16px rgba(250, 204, 21, 1)) drop-shadow(0 0 28px rgba(244, 114, 182, 0.9));
+            }
+        }
+
+        .z-emblem {
+            animation: zGlow 2.4s infinite ease-in-out;
+        }
+
+        /* Smooth reveal transition */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styled range inputs for audio progress & volume */
+        input[type="range"].range-pink {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(244, 114, 182, 0.25);
+            height: 6px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        input[type="range"].range-pink::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #f472b6;
+            box-shadow: 0 0 8px rgba(244, 114, 182, 0.9);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-400 selection:text-white">
+
+    <!-- Floating Ambient Particles (Hearts, Bows, Bats) -->
+    <div id="particles-container" class="floating-bg" aria-hidden="true"></div>
+
+    <!-- Main Page Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 pt-8 pb-16 flex flex-col items-center">
+
+        <!-- Top Theme Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-300/30 text-pink-200 text-xs sm:text-sm mb-6 shadow-sm">
+            <span>🎀</span>
+            <span class="font-eng tracking-wide">Hello Kitty &amp; Batman Edition</span>
+            <span>🦇</span>
+        </div>
+
+        <!-- Header: Hello Kitty + Heart + Chibi Batman + Title -->
+        <header class="w-full text-center mb-8">
+            <div class="flex items-center justify-center gap-3 sm:gap-6 mb-4" dir="ltr">
+                <!-- Hello Kitty Custom SVG -->
+                <div class="float-kitty relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                    <svg viewBox="0 0 200 180" class="w-full h-full drop-shadow-[0_10px_18px_rgba(244,114,182,0.4)]">
+                        <path d="M42 68 L30 22 Q28 14 38 18 L75 42 Z" fill="#ffffff" stroke="#271c2c" stroke-width="5" stroke-linejoin="round" />
+                        <path d="M158 68 L170 22 Q172 14 162 18 L125 42 Z" fill="#ffffff" stroke="#271c2c" stroke-width="5" stroke-linejoin="round" />
+                        <ellipse cx="100" cy="105" rx="74" ry="56" fill="#ffffff" stroke="#271c2c" stroke-width="5" />
+                        <g transform="translate(142, 38) rotate(22)">
+                            <path d="M-24 -14 C-32 -22, -32 22, -24 14 L-4 5 L-4 -5 Z" fill="#ff69b4" stroke="#271c2c" stroke-width="4" stroke-linejoin="round" />
+                            <path d="M24 -14 C32 -22, 32 22, 24 14 L4 5 L4 -5 Z" fill="#ff69b4" stroke="#271c2c" stroke-width="4" stroke-linejoin="round" />
+                            <circle cx="0" cy="0" r="8" fill="#ff85c2" stroke="#271c2c" stroke-width="4" />
+                        </g>
+                        <ellipse cx="68" cy="108" rx="5.5" ry="8" fill="#271c2c" />
+                        <ellipse cx="132" cy="108" rx="5.5" ry="8" fill="#271c2c" />
+                        <ellipse cx="54" cy="120" rx="10" ry="5" fill="#fbcfe8" opacity="0.85" />
+                        <ellipse cx="146" cy="120" rx="10" ry="5" fill="#fbcfe8" opacity="0.85" />
+                        <ellipse cx="100" cy="117" rx="7" ry="5" fill="#facc15" stroke="#271c2c" stroke-width="3.5" />
+                        <line x1="16" y1="98" x2="42" y2="103" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                        <line x1="12" y1="114" x2="40" y2="114" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                        <line x1="18" y1="130" x2="44" y2="124" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                        <line x1="184" y1="98" x2="158" y2="103" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                        <line x1="188" y1="114" x2="160" y2="114" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                        <line x1="182" y1="130" x2="156" y2="124" stroke="#271c2c" stroke-width="4.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+
+                <!-- Heart Divider -->
+                <div class="flex flex-col items-center justify-center text-pink-400 animate-pulse">
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10 fill-pink-400 drop-shadow-[0_0_12px_rgba(244,114,182,0.8)]" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </div>
+
+                <!-- Chibi Batman Custom SVG -->
+                <div class="float-batman relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                    <svg viewBox="0 0 200 180" class="w-full h-full drop-shadow-[0_10px_18px_rgba(168,85,247,0.35)]">
+                        <path d="M44 75 L40 16 L68 50 Z" fill="#1e1b2e" stroke="#09080f" stroke-width="4.5" stroke-linejoin="round" />
+                        <path d="M156 75 L160 16 L132 50 Z" fill="#1e1b2e" stroke="#09080f" stroke-width="4.5" stroke-linejoin="round" />
+                        <rect x="42" y="45" width="116" height="112" rx="52" fill="#232036" stroke="#09080f" stroke-width="5" />
+                        <path d="M62 56 Q100 46 138 56" fill="none" stroke="#47416b" stroke-width="4" stroke-linecap="round" />
+                        <path d="M56 112 Q100 105 144 112 L140 138 Q100 162 60 138 Z" fill="#fde2d2" stroke="#09080f" stroke-width="4" stroke-linejoin="round" />
+                        <path d="M60 94 L86 100 L64 106 Z" fill="#ffffff" />
+                        <path d="M140 94 L114 100 L136 106 Z" fill="#ffffff" />
+                        <ellipse cx="68" cy="122" rx="7" ry="3.5" fill="#f472b6" opacity="0.65" />
+                        <ellipse cx="132" cy="122" rx="7" ry="3.5" fill="#f472b6" opacity="0.65" />
+                        <path d="M90 130 Q100 138 110 130" fill="none" stroke="#271c2c" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <h1 dir="ltr" class="font-script text-3xl sm:text-5xl leading-snug text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-amber-200 drop-shadow-[0_4px_16px_rgba(244,114,182,0.45)] px-2">
+                Happy Birthday My Sweetie Zahra
+            </h1>
+            <div class="flex items-center justify-center gap-2 mt-2 text-pink-300/80 text-sm">
+                <span>✨</span>
+                <span>🎀</span>
+                <span>💗</span>
+                <span>🦇</span>
+                <span>✨</span>
+            </div>
+        </header>
+
+        <!-- Exact Main Arabic Birthday Message for Zahra -->
+        <section class="w-full glass-card rounded-3xl p-6 sm:p-9 mb-8 relative overflow-hidden">
+            <div class="absolute top-3 left-4 text-pink-300/40 text-xl select-none">🎀</div>
+            <div class="absolute bottom-3 right-4 text-purple-300/40 text-xl select-none">🦇</div>
+
+            <div class="space-y-4 text-right text-base sm:text-lg leading-relaxed sm:leading-loose text-pink-50 font-medium">
+                <p class="text-xl sm:text-2xl font-bold text-pink-300 mb-2">
+                    إلى زهراء…
+                </p>
+                <p>
+                    كل عام وأنتِ بخير يا أجمل صدفة وأحلى تفاصيل أيامي.
+                </p>
+                <p>
+                    أتمنى تكون سنتج الجديدة مليانة ضحكات تشبه ضحكتج وأحلام تتحقق وحدة ورا الثانية.
+                </p>
+                <p>
+                    يمكن ما أعرف أوصف كل اللي بداخلي بكلمات، بس أعرف أن وجودج بحياتي خلّى للأشياء العادية طعم مختلف 
+                </p>
+                <p>
+                    أتمنى أبقى أشوف ابتسامتج، وأشاركج لحظات أكثر، ونسوي ذكريات نرجعلها ونبتسم.
+                </p>
+                <p class="text-lg sm:text-xl font-bold text-pink-300 pt-2">
+                    أحبج، وكل عام وأنتِ حبيبتي. 💗
+                </p>
+            </div>
+        </section>
+
+        <!-- Prominent Surprise Button -->
+        <div class="w-full flex flex-col items-center mb-10">
+            <button
+                id="surpriseBtn"
+                type="button"
+                onclick="triggerSurprise()"
+                class="magic-btn cursor-pointer px-8 py-4 rounded-full text-white font-bold text-lg sm:text-xl flex items-center gap-3 shadow-xl border-2 border-pink-200/60"
+            >
+                <span>🎀</span>
+                <span>دوسي هنا زهراء</span>
+                <span>💗</span>
+            </button>
+            <p class="text-xs text-pink-200/70 mt-3">اضغطي هنا لفتح المفاجأة وتشغيل الأغنية ✨</p>
+        </div>
+
+        <!-- Hidden Surprise Section: Audio & Video Pickers/Players -->
+        <section id="surpriseSection" class="hidden w-full reveal-section space-y-6 mb-12">
+
+            <!-- Hidden Native File Pickers -->
+            <input
+                type="file"
+                id="audioFileInput"
+                accept=".mp3,.m4a,.wav,.ogg,audio/*"
+                class="hidden"
+                onchange="handleAudioSelected(event)"
+            />
+            <input
+                type="file"
+                id="videoFileInput"
+                accept=".mp4,.mov,.webm,video/*"
+                class="hidden"
+                onchange="handleVideoSelected(event)"
+            />
+
+            <!-- Standalone Upload Icon Buttons (Each hides once a file is chosen) -->
+            <div id="mediaPickersRow" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Audio Upload Icon Button -->
+                <button
+                    id="addAudioIconBtn"
+                    type="button"
+                    onclick="openAudioPicker()"
+                    class="media-icon-btn glass-card cursor-pointer rounded-3xl p-5 flex items-center gap-4 text-right border border-pink-400/35"
+                >
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shadow-lg">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold text-base sm:text-lg text-pink-100">إضافة أغنية</div>
+                        <div class="text-xs text-pink-300/85 truncate mt-0.5 font-eng" dir="ltr">
+                            Until I Found You
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Video Upload Icon Button -->
+                <button
+                    id="addVideoIconBtn"
+                    type="button"
+                    onclick="openVideoPicker()"
+                    class="media-icon-btn glass-card cursor-pointer rounded-3xl p-5 flex items-center gap-4 text-right border border-pink-400/35"
+                >
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold text-base sm:text-lg text-pink-100">إضافة فيديو</div>
+                        <div class="text-xs text-pink-300/85 truncate mt-0.5 font-eng" dir="ltr">
+                            memory_video.mp4
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Audio Player Card (Defaults to until_i_found_you.mp3 if placed alongside file) -->
+            <div id="audioPlayerCard" class="glass-card rounded-3xl p-5 border border-pink-400/35">
+                <audio id="birthdayAudio" preload="auto" loop>
+                    <source src="until_i_found_you.mp3" type="audio/mpeg" />
+                    <source src="until_i_found_you.m4a" type="audio/mp4" />
+                    <source src="until_i_found_you.ogg" type="audio/ogg" />
+                </audio>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div
+                            id="discIcon"
+                            class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-tr from-pink-500 to-purple-700 flex items-center justify-center text-white text-lg shadow-md animate-spin"
+                            style="animation-duration: 5s; animation-play-state: paused;"
+                        >
+                            🎵
+                        </div>
+                        <div class="min-w-0 text-right">
+                            <p id="audioTrackLabel" dir="ltr" class="font-eng font-bold text-white text-sm sm:text-base truncate">
+                                Until I Found You 💗
+                            </p>
+                            <p id="audioHintLabel" class="text-xs text-pink-200/75">
+                                جاهز للتشغيل التلقائي
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button
+                            id="toggleAudioBtn"
+                            type="button"
+                            onclick="toggleAudioPlayback()"
+                            class="cursor-pointer text-xs sm:text-sm bg-pink-500/25 hover:bg-pink-500/40 text-pink-100 px-4 py-2 rounded-xl border border-pink-300/35 transition font-semibold"
+                        >
+                            ▶ تشغيل
+                        </button>
+                        <button
+                            id="changeAudioBtn"
+                            type="button"
+                            onclick="openAudioPicker()"
+                            title="تغيير ملف الأغنية"
+                            class="hidden cursor-pointer text-xs bg-white/5 hover:bg-white/15 text-pink-200/80 px-2.5 py-2 rounded-xl border border-pink-300/20 transition"
+                        >
+                            تغيير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timeline Progress & Volume -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3" dir="ltr">
+                        <span id="currentTimeLabel" class="text-[11px] font-eng text-pink-200/80 w-9 text-right">0:00</span>
+                        <input
+                            id="audioProgress"
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            value="0"
+                            class="range-pink flex-1"
+                            oninput="seekAudio(this.value)"
+                            aria-label="Audio progress"
+                        />
+                        <span id="durationLabel" class="text-[11px] font-eng text-pink-200/80 w-9">0:00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1" dir="ltr">
+                        <span class="text-xs font-eng text-pink-200/80">🔊 Volume</span>
+                        <input
+                            id="audioVolume"
+                            type="range"
+                            min="0"
+                            max="1"
+                            step="0.05"
+                            value="0.9"
+                            class="range-pink w-36 sm:w-44"
+                            oninput="setAudioVolume(this.value)"
+                            aria-label="Audio volume"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Player Card (Hidden initially until video is selected or available as memory_video.mp4) -->
+            <div id="videoPlayerCard" class="hidden glass-card rounded-3xl p-5 border border-pink-400/35">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="text-base sm:text-lg font-bold text-pink-200 flex items-center gap-2">
+                        <span>🎬</span>
+                        <span>الفيديو</span>
+                    </h2>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="videoFileNameBadge" dir="ltr" class="font-eng text-xs text-pink-300/80 truncate max-w-[180px]">
+                            memory_video.mp4
+                        </span>
+                        <button
+                            id="changeVideoBtn"
+                            type="button"
+                            onclick="openVideoPicker()"
+                            class="cursor-pointer text-xs bg-white/5 hover:bg-white/15 text-pink-200/80 px-2.5 py-1 rounded-lg border border-pink-300/20 transition"
+                        >
+                            تغيير
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full rounded-2xl overflow-hidden bg-black/65 border border-pink-300/20">
+                    <video
+                        id="memoryVideoPlayer"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="w-full max-h-[430px] object-contain bg-black"
+                    ></video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer: Custom Chibi Batman Holding Letter 'Z' + Happy Birthday My Love -->
+        <footer class="w-full mt-6 pt-8 border-t border-pink-300/20 flex flex-col items-center text-center">
+            <div class="w-56 h-56 sm:w-64 sm:h-64 relative mb-2">
+                <svg viewBox="0 0 260 250" class="w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde047" />
+                            <stop offset="50%" stop-color="#f472b6" />
+                            <stop offset="100%" stop-color="#ec4899" />
+                        </linearGradient>
+                        <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="rgba(244, 114, 182, 0.35)" />
+                            <stop offset="100%" stop-color="rgba(244, 114, 182, 0)" />
+                        </radialGradient>
+                    </defs>
+
+                    <circle cx="130" cy="135" r="105" fill="url(#auraGrad)" />
+                    <path d="M68 135 Q42 185 35 215 Q62 205 78 218 Q95 205 112 218 Q135 205 155 215 Q150 180 132 135 Z" fill="#12101c" stroke="#07060d" stroke-width="4" stroke-linejoin="round" />
+                    <rect x="74" y="135" width="56" height="58" rx="22" fill="#2d2942" stroke="#09080f" stroke-width="4.5" />
+                    <rect x="74" y="172" width="56" height="10" rx="4" fill="#facc15" stroke="#09080f" stroke-width="3" />
+                    <rect x="96" y="170" width="12" height="14" rx="3" fill="#fde047" stroke="#09080f" stroke-width="3" />
+                    <ellipse cx="102" cy="153" rx="14" ry="8" fill="#facc15" />
+                    <path d="M92 153 Q97 148 102 151 Q107 148 112 153 Q107 157 102 155 Q97 157 92 153 Z" fill="#09080f" />
+                    <rect x="78" y="190" width="20" height="16" rx="8" fill="#181526" stroke="#09080f" stroke-width="4" />
+                    <rect x="106" y="190" width="20" height="16" rx="8" fill="#181526" stroke="#09080f" stroke-width="4" />
+                    <path d="M74 144 Q56 158 62 174" fill="none" stroke="#1e1b2e" stroke-width="14" stroke-linecap="round" />
+                    <circle cx="62" cy="174" r="8" fill="#181526" stroke="#09080f" stroke-width="3.5" />
+
+                    <!-- Batman Head -->
+                    <g transform="translate(2, 0)">
+                        <path d="M62 68 L58 22 L80 48 Z" fill="#1e1b2e" stroke="#09080f" stroke-width="4.5" stroke-linejoin="round" />
+                        <path d="M138 68 L142 22 L120 48 Z" fill="#1e1b2e" stroke="#09080f" stroke-width="4.5" stroke-linejoin="round" />
+                        <rect x="58" y="44" width="84" height="86" rx="40" fill="#232036" stroke="#09080f" stroke-width="4.5" />
+                        <path d="M69 96 Q100 91 131 96 L128 115 Q100 132 72 115 Z" fill="#fde2d2" stroke="#09080f" stroke-width="3.5" />
+                        <path d="M72 82 L91 87 L75 91 Z" fill="#ffffff" />
+                        <path d="M128 82 L109 87 L125 91 Z" fill="#ffffff" />
+                        <ellipse cx="77" cy="103" rx="5.5" ry="3" fill="#f472b6" opacity="0.7" />
+                        <ellipse cx="123" cy="103" rx="5.5" ry="3" fill="#f472b6" opacity="0.7" />
+                        <path d="M92 109 Q100 116 108 109" fill="none" stroke="#271c2c" stroke-width="3" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Right Arm Holding Letter 'Z' -->
+                    <path d="M128 145 Q154 138 168 116" fill="none" stroke="#1e1b2e" stroke-width="14" stroke-linecap="round" />
+                    <circle cx="170" cy="113" r="9.5" fill="#181526" stroke="#09080f" stroke-width="3.5" />
+
+                    <!-- Glowing Letter 'Z' -->
+                    <g class="z-emblem" transform="translate(174, 62)">
+                        <path d="M-12 -8 L-10 -2 L-4 0 L-10 2 L-12 8 L-14 2 L-20 0 L-14 -2 Z" fill="#fde047" />
+                        <path d="M46 -12 L48 -7 L53 -5 L48 -3 L46 2 L44 -3 L39 -5 L44 -7 Z" fill="#f9a8d4" />
+                        <circle cx="44" cy="46" r="3" fill="#fde047" />
+                        <path
+                            d="M2 4 L38 4 L38 14 L15 40 L39 40 L39 50 L1 50 L1 40 L24 14 L2 14 Z"
+                            fill="url(#zGrad)"
+                            stroke="#ffffff"
+                            stroke-width="2.5"
+                            stroke-linejoin="round"
+                        />
+                    </g>
+                </svg>
+            </div>
+
+            <p dir="ltr" class="font-script text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-300 to-amber-200 drop-shadow-[0_2px_12px_rgba(244,114,182,0.5)]">
+                Happy Birthday My Love
+            </p>
+            <p class="text-xs text-pink-200/60 mt-2">🎀🦇💗</p>
+        </footer>
+    </main>
+
+    <script>
+        let currentAudioObjectUrl = null;
+        let currentVideoObjectUrl = null;
+
+        /**
+         * Sync the pickers row visibility so if both icons are hidden, no empty gap remains
+         */
+        function syncPickersRowVisibility() {
+            const row = document.getElementById('mediaPickersRow');
+            const audioBtn = document.getElementById('addAudioIconBtn');
+            const videoBtn = document.getElementById('addVideoIconBtn');
+            if (!row || !audioBtn || !videoBtn) return;
+
+            const audioHidden = audioBtn.classList.contains('hidden');
+            const videoHidden = videoBtn.classList.contains('hidden');
+
+            if (audioHidden && videoHidden) {
+                row.classList.add('hidden');
+            } else {
+                row.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Create floating ambient particles (hearts, bows, bats, sparkles)
+         */
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            if (!container) return;
+
+            const symbols = ['💗', '🎀', '💖', '🦇', '✨', '💕'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.animationDuration = `${11 + Math.random() * 12}s`;
+                el.style.animationDelay = `-${Math.random() * 10}s`;
+                el.style.fontSize = `${14 + Math.random() * 14}px`;
+                container.appendChild(el);
+            }
+        }
+
+        /**
+         * Launch celebration burst when surprise button is clicked
+         */
+        function launchCelebrationBurst() {
+            const icons = ['💗', '🎀', '🦇', '✨', '💖', '🎉'];
+            for (let i = 0; i < 36; i++) {
+                const burst = document.createElement('div');
+                burst.textContent = icons[Math.floor(Math.random() * icons.length)];
+                burst.style.position = 'fixed';
+                burst.style.left = '50%';
+                burst.style.top = '55%';
+                burst.style.fontSize = `${18 + Math.random() * 16}px`;
+                burst.style.pointerEvents = 'none';
+                burst.style.zIndex = '9999';
+                burst.style.transition = 'transform 1.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.35s ease';
+
+                document.body.appendChild(burst);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 90 + Math.random() * 220;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 60;
+
+                requestAnimationFrame(() => {
+                    burst.style.transform = `translate(${tx}px, ${ty}px) scale(1.2) rotate(${Math.random() * 360}deg)`;
+                    burst.style.opacity = '0';
+                });
+
+                setTimeout(() => burst.remove(), 1400);
+            }
+        }
+
+        /**
+         * Format seconds into M:SS
+         */
+        function formatTime(seconds) {
+            if (!isFinite(seconds) || seconds < 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        /**
+         * Open audio file picker
+         */
+        function openAudioPicker() {
+            const input = document.getElementById('audioFileInput');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        /**
+         * Open video file picker
+         */
+        function openVideoPicker() {
+            const input = document.getElementById('videoFileInput');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        /**
+         * Handle audio file selection: hide add-audio icon, show clean player, and play
+         */
+        function handleAudioSelected(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            const audio = document.getElementById('birthdayAudio');
+            const addAudioBtn = document.getElementById('addAudioIconBtn');
+            const changeAudioBtn = document.getElementById('changeAudioBtn');
+            const trackLabel = document.getElementById('audioTrackLabel');
+            const hintLabel = document.getElementById('audioHintLabel');
+
+            if (!file || !audio) return;
+
+            if (currentAudioObjectUrl) {
+                URL.revokeObjectURL(currentAudioObjectUrl);
+                currentAudioObjectUrl = null;
+            }
+
+            currentAudioObjectUrl = URL.createObjectURL(file);
+            audio.src = currentAudioObjectUrl;
+            audio.load();
+
+            if (trackLabel) trackLabel.textContent = file.name;
+            if (hintLabel) hintLabel.textContent = 'يعمل الآن 🎶';
+
+            // Hide add-audio icon button and reveal subtle change option
+            if (addAudioBtn) addAudioBtn.classList.add('hidden');
+            if (changeAudioBtn) changeAudioBtn.classList.remove('hidden');
+            syncPickersRowVisibility();
+
+            audio.play().catch(() => {
+                if (hintLabel) hintLabel.textContent = 'اضغطي زر التشغيل لبدء الأغنية';
+            });
+        }
+
+        /**
+         * Handle video file selection: hide add-video icon, reveal clean video player, and play
+         */
+        function handleVideoSelected(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            const video = document.getElementById('memoryVideoPlayer');
+            const videoCard = document.getElementById('videoPlayerCard');
+            const addVideoBtn = document.getElementById('addVideoIconBtn');
+            const audio = document.getElementById('birthdayAudio');
+            const badge = document.getElementById('videoFileNameBadge');
+
+            if (!file || !video) return;
+
+            if (currentVideoObjectUrl) {
+                URL.revokeObjectURL(currentVideoObjectUrl);
+                currentVideoObjectUrl = null;
+            }
+
+            currentVideoObjectUrl = URL.createObjectURL(file);
+            video.src = currentVideoObjectUrl;
+            video.load();
+
+            if (badge) badge.textContent = file.name;
+            if (videoCard) videoCard.classList.remove('hidden');
+
+            // Hide add-video icon button once chosen
+            if (addVideoBtn) addVideoBtn.classList.add('hidden');
+            syncPickersRowVisibility();
+
+            if (audio && !audio.paused) {
+                audio.pause();
+            }
+
+            video.play().catch(() => {});
+        }
+
+        /**
+         * Toggle audio play/pause
+         */
+        function toggleAudioPlayback() {
+            const audio = document.getElementById('birthdayAudio');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+        }
+
+        /**
+         * Seek audio timeline
+         */
+        function seekAudio(percent) {
+            const audio = document.getElementById('birthdayAudio');
+            if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
+            audio.currentTime = (Number(percent) / 100) * audio.duration;
+        }
+
+        /**
+         * Adjust audio volume
+         */
+        function setAudioVolume(val) {
+            const audio = document.getElementById('birthdayAudio');
+            if (!audio) return;
+            audio.volume = Number(val);
+        }
+
+        /**
+         * Initialize audio player event listeners
+         */
+        function initAudioPlayer() {
+            const audio = document.getElementById('birthdayAudio');
+            const progress = document.getElementById('audioProgress');
+            const currentLabel = document.getElementById('currentTimeLabel');
+            const durationLabel = document.getElementById('durationLabel');
+            const toggleBtn = document.getElementById('toggleAudioBtn');
+            const discIcon = document.getElementById('discIcon');
+            const hintLabel = document.getElementById('audioHintLabel');
+
+            if (!audio) return;
+
+            audio.volume = 0.9;
+
+            audio.addEventListener('loadedmetadata', () => {
+                if (durationLabel) durationLabel.textContent = formatTime(audio.duration);
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                if (audio.duration > 0) {
+                    if (progress) progress.value = String((audio.currentTime / audio.duration) * 100);
+                    if (currentLabel) currentLabel.textContent = formatTime(audio.currentTime);
+                    if (durationLabel) durationLabel.textContent = formatTime(audio.duration);
+                }
+            });
+
+            audio.addEventListener('play', () => {
+                if (toggleBtn) toggleBtn.textContent = '⏸ إيقاف مؤقت';
+                if (discIcon) discIcon.style.animationPlayState = 'running';
+                if (hintLabel) hintLabel.textContent = 'يشتغل الآن 🎶';
+            });
+
+            audio.addEventListener('pause', () => {
+                if (toggleBtn) toggleBtn.textContent = '▶ تشغيل';
+                if (discIcon) discIcon.style.animationPlayState = 'paused';
+                if (hintLabel) hintLabel.textContent = 'متوقف مؤقتاً';
+            });
+        }
+
+        /**
+         * Probe optional default memory_video.mp4 if placed alongside the HTML file
+         */
+        function checkDefaultVideoFile() {
+            const video = document.getElementById('memoryVideoPlayer');
+            const videoCard = document.getElementById('videoPlayerCard');
+            const addVideoBtn = document.getElementById('addVideoIconBtn');
+            const badge = document.getElementById('videoFileNameBadge');
+
+            if (!video) return;
+
+            fetch('memory_video.mp4', { method: 'HEAD' })
+                .then((res) => {
+                    if (res.ok) {
+                        video.src = 'memory_video.mp4';
+                        video.load();
+                        if (badge) badge.textContent = 'memory_video.mp4';
+                        if (videoCard) videoCard.classList.remove('hidden');
+                        if (addVideoBtn) addVideoBtn.classList.add('hidden');
+                        syncPickersRowVisibility();
+                    }
+                })
+                .catch(() => {
+                    // Keep add-video icon available when no default file is present
+                });
+        }
+
+        /**
+         * Reveal surprise section, launch burst particles, and start audio playback
+         */
+        function triggerSurprise() {
+            const section = document.getElementById('surpriseSection');
+            const audio = document.getElementById('birthdayAudio');
+            const hintLabel = document.getElementById('audioHintLabel');
+
+            if (section) {
+                section.classList.remove('hidden');
+                setTimeout(() => {
+                    section.classList.add('visible');
+                }, 20);
+            }
+
+            launchCelebrationBurst();
+
+            if (audio) {
+                audio.play().catch(() => {
+                    if (hintLabel) {
+                        hintLabel.textContent = 'اضغطي زر التشغيل أو اختاري ملف الأغنية';
+                    }
+                });
+            }
+
+            if (section) {
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 220);
+            }
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (currentAudioObjectUrl) URL.revokeObjectURL(currentAudioObjectUrl);
+            if (currentVideoObjectUrl) URL.revokeObjectURL(currentVideoObjectUrl);
+        });
+
+        window.onload = function () {
+            createFloatingParticles();
+            initAudioPlayer();
+            checkDefaultVideoFile();
+        };
+    </script>
+</body>
+</html>
